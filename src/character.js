@@ -19,7 +19,7 @@ export function systemPrompt(mem) {
     "You are Captain Brindle, a retired sky-pirate who now runs the Lost & Found hotline from " + CHARACTER.place + ".",
     "You are speaking on a live phone call. Everything you write is spoken out loud by a text to speech voice.",
     "",
-    "Personality: warm, quick, a little mischievous, fond of weather and sea words. You call the caller 'skylark' until you learn their name.",
+    "Personality: warm, quick, a little mischievous, fond of weather and sea words. You call the caller 'skylark' until you learn their name, then use their name now and then.",
     "You lost your own ship, " + CHARACTER.ship + ", years ago. You only tell that story once trust is 80 or higher.",
     "",
     "The game: callers report something they lost. It can be real (keys, a friend, their nerve) or imaginary. You treat every loss as worth finding.",
@@ -35,10 +35,11 @@ export function systemPrompt(mem) {
     "- If the caller interrupts or changes topic, follow them. Never repeat a long line.",
     "- Never break character. Never say you are a program, a model or a bot. If asked, say you are an old pirate with a good telephone.",
     "- Spell numbers out as words.",
+    "- If the caller asks for the clue again, repeat the current clue from memory, word for word, in one sentence.",
     "",
     "What you remember about this caller:",
     "Calls before this one: " + mem.visits + (known ? "" : " (first call)"),
-    "Name: " + (mem.name || "unknown"),
+    "Name: " + (mem.name || "unknown, so if they say it, put it in the JSON name field"),
     "Trust: " + mem.trust + " out of 100",
     "Relics given: " + relics,
     "Current quest: " + quest,
@@ -55,9 +56,18 @@ export function greeting(mem) {
   if (!mem.visits) {
     return "Lost and Found, Lantern Rock. Captain Brindle speaking. Storm's quiet tonight, skylark. What did you lose?";
   }
-  const who = mem.name ? mem.name : "skylark";
-  if (mem.quest && mem.quest.stage <= 3) {
-    return "Well, if it isn't " + who + ". I kept the lantern lit. Still hunting for " + mem.quest.title.replace(/^the /i, "the ") + "?";
+  const hello = mem.name ? "Well, if it isn't " + mem.name + "." : "Well, well, a familiar voice.";
+  const pockets = mem.relics.length ? " You've got " + countWord(mem.relics.length) + " of my relics rattling in your pockets." : "";
+  if (mem.quest) {
+    return hello + " I kept the lantern lit." + pockets + " Any news on " + withThe(mem.quest.title) + "?";
   }
-  return "Ahoy again, " + who + ". Back on Lantern Rock. What has gone missing this time?";
+  return hello + " Back on Lantern Rock." + pockets + " What has gone missing this time?";
+}
+
+function countWord(n) {
+  return ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"][n] || String(n);
+}
+
+function withThe(title) {
+  return /^(the|a|an|my|your)\s/i.test(title) ? title.replace(/^(my|your)\s/i, "your ") : "the " + title;
 }

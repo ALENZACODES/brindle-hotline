@@ -63,6 +63,11 @@ export class Session {
     this.history.push({ role: "user", content: said });
     this.history = this.history.slice(-24);
     this.turns += 1;
+    const named = said.match(/\b(?:my name is|my name's|call me|name is)\s+([A-Za-z][A-Za-z'-]{1,23})/i);
+    if (named && !this.store.get(this.key).name) {
+      const n = named[1][0].toUpperCase() + named[1].slice(1).toLowerCase();
+      this.store.apply(this.key, { name: n });
+    }
     this.board({ event: "caller", caller: said });
 
     const system = systemPrompt(this.store.get(this.key));

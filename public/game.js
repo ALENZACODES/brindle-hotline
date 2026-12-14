@@ -340,6 +340,7 @@ function bargeIn() {
   speechSynthesis.cancel(); speaking = false; pending = ""; talkUntil = 0;
   ws && ws.readyState === 1 && ws.send(JSON.stringify({ type: "interrupt", utteranceUntilInterrupt: spokenSoFar.trim(), durationUntilInterruptMs: 0 }));
   curBubble = null;
+  bubble("sys", "You cut in. Brindle stops and listens");
 }
 function sendPrompt(text) {
   if (!ws || ws.readyState !== 1) return;
