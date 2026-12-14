@@ -1,0 +1,19 @@
+{
+  "name": "brindle-hotline",
+  "version": "1.0.0",
+  "description": "Call Captain Brindle's Lost & Found: a voice-first character who remembers you, built on Twilio ConversationRelay.",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "author": "John K",
+  "license": "MIT",
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

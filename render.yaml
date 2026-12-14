@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: brindle-hotline
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: node src/server.js
+    healthCheckPath: /api/status
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: MEMORY_FILE
+        value: data/memory.json

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brindle's Lost &amp; Found Hotline</title>
+<meta name="description" content="Call Captain Brindle, a retired sky-pirate who finds what you lost and remembers you next time.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<header class="hud-top">
+  <div class="logo">
+    <span class="logo-small">Lantern Rock</span>
+    <span class="logo-big">BRINDLE'S <em>LOST &amp; FOUND</em></span>
+    <span class="logo-small">Hotline open all night</span>
+  </div>
+  <div class="stats">
+    <div class="stat"><label>Trust</label><div class="bar"><i id="trustFill"></i></div><b id="trustNum">20</b></div>
+    <div class="chip" id="mood">warm</div>
+    <div class="chip ghost" id="visits">first call</div>
+  </div>
+</header>
+
+<aside class="panel quest" id="questPanel">
+  <h2>Quest log</h2>
+  <div id="questTitle" class="q-title">No quest yet. Tell Brindle what you lost.</div>
+  <div class="dots" id="questDots"><i></i><i></i><i></i></div>
+  <p id="questClue" class="q-clue"></p>
+</aside>
+
+<aside class="panel relics">
+  <h2>Relics</h2>
+  <ul id="relicList"><li class="empty">Empty pockets</li></ul>
+</aside>
+
+<section class="subs" id="subs" aria-live="polite"></section>
+
+<footer class="hud-bottom">
+  <button id="callBtn" class="call"><span class="ring"></span><span id="callLabel">Ring Brindle</span></button>
+  <form id="typeForm" class="type">
+    <input id="typeIn" autocomplete="off" placeholder="No microphone? Type to Brindle here" maxlength="300">
+    <button>Send</button>
+  </form>
+  <div class="phone" id="phoneBox">
+    <div id="phoneLine">Phone line: setting up</div>
+    <form id="callMe" hidden><input id="callTo" placeholder="+14165550123"><button>Call me</button></form>
+    <label class="watch"><input type="checkbox" id="watchLive"> Show live phone calls</label>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<script src="game.js" defer></script>
+</body>
+</html>
